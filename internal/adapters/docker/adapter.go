@@ -20,10 +20,10 @@ func New(runner ...exec.Runner) *Adapter {
 	return &Adapter{runner: r}
 }
 
-func (a *Adapter) Install() error                         { return a.install() }
-func (a *Adapter) StopApp(appName string) error           { return a.stopApp(appName) }
-func (a *Adapter) StartApp(appName string) error          { return a.startApp(appName) }
-func (a *Adapter) RemoveApp(appName apps.AppName) error   { return a.removeApp(appName) }
+func (a *Adapter) Install() error                       { return a.install() }
+func (a *Adapter) StopApp(appName string) error         { return a.stopApp(appName) }
+func (a *Adapter) StartApp(appName string) error        { return a.startApp(appName) }
+func (a *Adapter) RemoveApp(appName apps.AppName) error { return a.removeApp(appName) }
 func (a *Adapter) GetAppStatus(appName string) (string, error) {
 	return a.getAppStatus(appName)
 }

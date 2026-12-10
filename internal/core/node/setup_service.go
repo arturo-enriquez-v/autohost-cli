@@ -131,4 +131,3 @@ func (s *SetupService) SetupHypervisor() error {
 	}
 	return nil
 }
-

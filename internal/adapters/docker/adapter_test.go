@@ -105,4 +105,3 @@ func TestDockerRemoveAppValidation(t *testing.T) {
 		t.Fatal("expected error on empty app name")
 	}
 }
-

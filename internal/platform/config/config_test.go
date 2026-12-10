@@ -47,4 +47,3 @@ func TestConfigEnvOverrides(t *testing.T) {
 		t.Fatalf("expected https://hs.custom.com, got %q", cfg.VPNServer)
 	}
 }
-

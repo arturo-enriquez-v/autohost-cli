@@ -141,5 +141,3 @@ func TestTailscaleLoginDefaultUsesOfficialTailscale(t *testing.T) {
 		}
 	}
 }
-
-

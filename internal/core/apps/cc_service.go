@@ -158,4 +158,3 @@ func (s *CCService) writeFilePrivileged(path string, data []byte, perm os.FileMo
 	}
 	return exec.Command("sudo", "chown", fmt.Sprintf("root:%s", agentGroup), path).Run()
 }
-

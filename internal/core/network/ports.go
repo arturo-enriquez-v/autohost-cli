@@ -13,4 +13,3 @@ type TailscalePort interface {
 	IP() (string, error)
 	GetMachineName() (string, error)
 }
-

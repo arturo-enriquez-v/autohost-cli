@@ -144,4 +144,3 @@ const successHTML = `<!DOCTYPE html>
   </div>
 </body>
 </html>`
-

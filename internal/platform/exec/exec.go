@@ -84,4 +84,3 @@ func Output(name string, args ...string) ([]byte, error) {
 func LookPath(file string) (string, error) {
 	return defaultRunner.LookPath(file)
 }
-

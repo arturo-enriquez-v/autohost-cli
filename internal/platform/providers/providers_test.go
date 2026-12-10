@@ -57,4 +57,3 @@ func TestHypervisorDistroMatching(t *testing.T) {
 		t.Fatal("expected error for unrecognized distro")
 	}
 }
-

@@ -23,4 +23,3 @@ type HypervisorPort interface {
 	AddUserToLibvirtGroup() error
 	ConfigureNetwork() error
 }
-

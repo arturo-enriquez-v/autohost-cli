@@ -57,7 +57,7 @@ func (a *Adapter) getAppStatus(app string) (string, error) {
 }
 
 // Standalone backward-compat wrappers
-func StopApp(app string) error                   { return New().StopApp(app) }
-func StartApp(app string) error                  { return New().StartApp(app) }
-func RemoveApp(app apps.AppName) error           { return New().RemoveApp(app) }
-func GetAppStatus(app string) (string, error)    { return New().GetAppStatus(app) }
+func StopApp(app string) error                { return New().StopApp(app) }
+func StartApp(app string) error               { return New().StartApp(app) }
+func RemoveApp(app apps.AppName) error        { return New().RemoveApp(app) }
+func GetAppStatus(app string) (string, error) { return New().GetAppStatus(app) }

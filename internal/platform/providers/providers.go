@@ -94,4 +94,3 @@ func load() *Providers {
 
 	return p
 }
-

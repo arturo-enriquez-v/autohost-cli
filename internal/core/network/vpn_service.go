@@ -102,4 +102,3 @@ func (s *VPNService) notifyVPNStatus(ipVPN string) {
 		fmt.Printf("⚠️ API error (%d) while registering the VPN IP with AutoHost.\n", resp.StatusCode)
 	}
 }
-

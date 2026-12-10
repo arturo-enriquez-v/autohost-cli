@@ -23,4 +23,3 @@ func TestGetSubdir(t *testing.T) {
 		t.Fatalf("expected %s, got %s", expected, sub)
 	}
 }
-

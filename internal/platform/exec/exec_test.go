@@ -28,4 +28,3 @@ func TestOSRunnerOutput(t *testing.T) {
 		t.Fatalf("unexpected output: %q", string(out))
 	}
 }
-

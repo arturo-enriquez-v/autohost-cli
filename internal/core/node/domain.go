@@ -34,4 +34,3 @@ type NodeResponse struct {
 	ClientCert   string `json:"client_cert"`
 	ClientKey    string `json:"client_key"`
 }
-

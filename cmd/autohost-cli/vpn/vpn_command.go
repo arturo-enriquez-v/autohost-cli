@@ -63,9 +63,9 @@ func VPNCmd(svc *network.VPNService) *cobra.Command {
 	}
 
 	logoutCmd := &cobra.Command{
-		Use:   "logout",
-		Short: "Log out and deauthenticate the node (deletes credentials)",
-		Long:  `Disconnects the node from the private network and deletes the credentials stored on the machine.`,
+		Use:     "logout",
+		Short:   "Log out and deauthenticate the node (deletes credentials)",
+		Long:    `Disconnects the node from the private network and deletes the credentials stored on the machine.`,
 		Example: `  autohost vpn logout`,
 		Run: func(cmd *cobra.Command, args []string) {
 			if err := svc.Logout(); err != nil {

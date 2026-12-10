@@ -19,4 +19,3 @@ func TestGenerateRandomString(t *testing.T) {
 		t.Fatal("expected random strings to differ")
 	}
 }
-

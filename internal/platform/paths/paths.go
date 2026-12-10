@@ -27,4 +27,3 @@ func IsInitialized() bool {
 	_, err := os.Stat(GetAutohostDir())
 	return err == nil
 }
-

@@ -24,4 +24,3 @@ func TestAppNameValidation(t *testing.T) {
 		}
 	}
 }
-

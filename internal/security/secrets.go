@@ -22,4 +22,3 @@ func GenerateRandomString(length int) string {
 	}
 	return encoded[:length]
 }
-
