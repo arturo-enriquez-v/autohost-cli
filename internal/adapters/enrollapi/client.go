@@ -61,7 +61,7 @@ func (c *Client) PostJSON(ctx context.Context, path string, in, out any) (int, e
 	defer resp.Body.Close()
 	body, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode >= 400 {
-		return resp.StatusCode, fmt.Errorf("%s", strings.TrimSpace(string(body)))
+		return resp.StatusCode, fmt.Errorf("%s", errorMessage(body))
 	}
 	if out != nil {
 		_ = json.Unmarshal(body, out)
@@ -84,4 +84,15 @@ func (c *Client) GetJSON(ctx context.Context, path string, out any) (int, error)
 		_ = json.NewDecoder(resp.Body).Decode(out)
 	}
 	return resp.StatusCode, nil
+}
+
+// errorMessage returns the "error" of a JSON error body ({"error": "..."}), or the body as text.
+func errorMessage(body []byte) string {
+	var e struct {
+		Error string `json:"error"`
+	}
+	if json.Unmarshal(body, &e) == nil && e.Error != "" {
+		return e.Error
+	}
+	return strings.TrimSpace(string(body))
 }
