@@ -25,12 +25,11 @@ type NodeRequest struct {
 
 // NodeResponse is the API response after a successful enrollment.
 type NodeResponse struct {
-	NodeID       string `json:"node_id"`
-	ApiToken     string `json:"api_token"`
-	RefreshToken string `json:"refresh_token"`
-	GRPCAddress  string `json:"grpc_address"`
-	ExpiresIn    int64  `json:"expires_in"`
-	CACert       string `json:"ca_cert"`
-	ClientCert   string `json:"client_cert"`
-	ClientKey    string `json:"client_key"`
+	NodeID      string `json:"node_id"`
+	ApiToken    string `json:"api_token"`
+	GRPCAddress string `json:"grpc_address"`
+	ExpiresIn   int64  `json:"expires_in"`
+	CACert      string `json:"ca_cert"`
+	ClientCert  string `json:"client_cert"`
+	ClientKey   string `json:"client_key"`
 }

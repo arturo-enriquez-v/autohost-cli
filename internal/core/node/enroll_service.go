@@ -61,14 +61,13 @@ func (s *EnrollService) Link(api, token, name string) error {
 	}
 
 	if err := agentconfig.Save(agentconfig.AgentConfig{
-		ApiToken:     resp.ApiToken,
-		RefreshToken: resp.RefreshToken,
-		ApiURL:       api,
-		NodeID:       resp.NodeID,
-		GRPCAddress:  resp.GRPCAddress,
-		CACert:       resp.CACert,
-		ClientCert:   resp.ClientCert,
-		ClientKey:    clientKey,
+		ApiToken:    resp.ApiToken,
+		ApiURL:      api,
+		NodeID:      resp.NodeID,
+		GRPCAddress: resp.GRPCAddress,
+		CACert:      resp.CACert,
+		ClientCert:  resp.ClientCert,
+		ClientKey:   clientKey,
 	}); err != nil {
 		return fmt.Errorf("error saving configuration: %w", err)
 	}
