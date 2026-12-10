@@ -67,15 +67,15 @@ fetch_release_bin_and_checksums() {
   local tag="$1"
   local asset="${BIN_NAME}-${OS}-${ARCH}"
   local url_bin="https://github.com/${REPO}/releases/download/${tag}/${asset}"
-  local url_sum="https://github.com/${REPO}/releases/download/${tag}/checksums_${tag}.txt"
+  local url_sum="https://github.com/${REPO}/releases/download/${tag}/checksums_${tag#v}.txt" # GoReleaser drops the "v"
 
   echo "⬇️  Downloading binary: $url_bin"
   curl -fLsS -H "User-Agent: $(ua)" -o "${TMP_DIR}/${BIN_NAME}" "$url_bin"
 
   echo "⬇️  Downloading checksums: $url_sum"
   curl -fLsS -H "User-Agent: $(ua)" -o "${TMP_DIR}/checksums.txt" "$url_sum" || {
-    echo "⚠️  No checksums file found for ${tag} (continuing without verification)."
-    return 0
+    echo "❌ Could not download the checksums file for ${tag}."
+    exit 1
   }
 
   # Verificar checksum si tenemos herramienta disponible
@@ -88,7 +88,8 @@ fetch_release_bin_and_checksums() {
       # Extrae el checksum esperado para el asset (líneas tipo: <hash>  autohost-linux-amd64)
       expected="$(grep -E "[[:space:]]${asset}$" checksums.txt | awk '{print $1}' || true)"
       if [ -z "${expected}" ]; then
-        echo "⚠️  No checksum found for ${asset} in checksums_${tag}.txt (continuing without verification)."
+        echo "❌ No checksum found for ${asset} in $(basename "$url_sum")."
+        exit 1
       else
         actual="$($shacmd "${BIN_NAME}" | awk '{print $1}')"
         if [ "$expected" != "$actual" ]; then
