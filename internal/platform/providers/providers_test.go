@@ -19,7 +19,7 @@ func TestProvidersEmbeddedLoaded(t *testing.T) {
 	if !strings.Contains(p.Hypervisor.NetworkXML, "<name>default</name>") {
 		t.Fatalf("expected network_xml to contain default network name")
 	}
-	if p.Agent.Repo != "mazapanuwu13/autohost-agent" {
+	if p.Agent.Repo != "arturo-enriquez-v/autohost-agent" {
 		t.Fatalf("unexpected agent repo: %s", p.Agent.Repo)
 	}
 }

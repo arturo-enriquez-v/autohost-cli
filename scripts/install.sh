@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="mazapanuwu13/autohost-cli"
+REPO="arturo-enriquez-v/autohost-cli"
 BIN_NAME="autohost"
 
 # Detect PATH-friendly BIN_DIR (prioriza /usr/local/bin, si no, ~/.local/bin)
@@ -50,10 +50,17 @@ sha256_cmd() {
   fi
 }
 
+# Resolve the latest tag from the github.com redirect (/releases/latest ->
+# /releases/tag/<tag>) instead of api.github.com, which allows only 60 anonymous
+# requests per hour per IP and fails when several machines share one.
 fetch_latest_tag() {
-  curl -fsSL -H "User-Agent: $(ua)" \
-    "https://api.github.com/repos/${REPO}/releases/latest" \
-    | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1
+  local url
+  url="$(curl -fsSIL -o /dev/null -w '%{url_effective}' -H "User-Agent: $(ua)" \
+    "https://github.com/${REPO}/releases/latest")" || return 1
+  case "$url" in
+    */releases/tag/*) echo "${url##*/}" ;;
+    *) return 1 ;;
+  esac
 }
 
 fetch_release_bin_and_checksums() {

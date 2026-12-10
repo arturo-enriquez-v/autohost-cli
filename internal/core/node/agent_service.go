@@ -4,13 +4,16 @@
 package node
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
+	"path"
 	"runtime"
+	"strings"
+	"time"
 
 	"autohost-cli/internal/platform/providers"
 )
@@ -132,26 +135,46 @@ func (s *AgentService) Update() error {
 	return nil
 }
 
+// githubBaseURL is overridden in tests.
+var githubBaseURL = "https://github.com"
+
+// fetchLatestAgentTag reads the latest release tag from the redirect of
+// github.com/<repo>/releases/latest (to /releases/tag/<tag>). Unlike
+// api.github.com, it is not limited to 60 anonymous requests per hour per IP.
 func fetchLatestAgentTag(repo string) (string, error) {
-	url := fmt.Sprintf("https://api.github.com/repos/%s/releases/latest", repo)
-	resp, err := http.Get(url)
+	client := &http.Client{
+		Timeout: 30 * time.Second,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			if strings.Contains(req.URL.Path, "/releases/tag/") {
+				return http.ErrUseLastResponse
+			}
+			if len(via) >= 5 {
+				return fmt.Errorf("too many redirects")
+			}
+			return nil // e.g. a renamed repository
+		},
+	}
+	resp, err := client.Head(fmt.Sprintf("%s/%s/releases/latest", githubBaseURL, repo))
 	if err != nil {
 		return "", err
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("GitHub API returned HTTP %d", resp.StatusCode)
+	resp.Body.Close()
+
+	loc, err := resp.Location()
+	if err != nil || !strings.Contains(loc.Path, "/releases/tag/") {
+		if resp.StatusCode == http.StatusNotFound {
+			return "", fmt.Errorf("repository %s not found", repo)
+		}
+		if resp.StatusCode >= 300 && resp.StatusCode < 400 || resp.StatusCode == http.StatusOK {
+			return "", fmt.Errorf("no published release found")
+		}
+		return "", fmt.Errorf("GitHub returned HTTP %d", resp.StatusCode)
 	}
-	var release struct {
-		TagName string `json:"tag_name"`
+	tag, err := url.PathUnescape(path.Base(loc.Path))
+	if err != nil || tag == "" || tag == "." || tag == "/" {
+		return "", fmt.Errorf("unexpected release URL %q", loc.String())
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&release); err != nil {
-		return "", err
-	}
-	if release.TagName == "" {
-		return "", fmt.Errorf("no published release found")
-	}
-	return release.TagName, nil
+	return tag, nil
 }
 
 func buildMoveCmd(src, dst string) *exec.Cmd {
@@ -160,4 +183,3 @@ func buildMoveCmd(src, dst string) *exec.Cmd {
 	}
 	return exec.Command("sudo", "mv", src, dst)
 }
-

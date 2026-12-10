@@ -42,7 +42,7 @@ hypervisor:
     </network>
 
 agent:
-  install_script_url: "https://raw.githubusercontent.com/mazapanuwu13/autohost-agent/main/scripts/install.sh"
-  repo: "mazapanuwu13/autohost-agent"
+  install_script_url: "https://raw.githubusercontent.com/arturo-enriquez-v/autohost-agent/main/scripts/install.sh"
+  repo: "arturo-enriquez-v/autohost-agent"
   bin_name: "autohost-agent"
   bin_dir: "/usr/local/bin"

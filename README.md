@@ -26,7 +26,7 @@ CLI to automate self-hosting on Linux: install applications, manage the agent, a
 ### From GitHub Releases (recommended)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/mazapanuwu13/autohost-cli/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/arturo-enriquez-v/autohost-cli/main/scripts/install.sh | bash
 ```
 
 The script auto-detects your OS and architecture, downloads the latest binary from GitHub Releases, verifies the checksum, and installs it.
@@ -41,7 +41,7 @@ source ~/.bashrc
 ### Specific version
 
 ```bash
-VERSION=v0.4.0 curl -fsSL https://raw.githubusercontent.com/mazapanuwu13/autohost-cli/main/scripts/install.sh | bash
+VERSION=v0.4.0 curl -fsSL https://raw.githubusercontent.com/arturo-enriquez-v/autohost-cli/main/scripts/install.sh | bash
 ```
 
 ### Verify installation
@@ -67,7 +67,7 @@ autohost up                # authorize this node in the browser and connect it t
 ### Build from source
 
 ```bash
-git clone https://github.com/mazapanuwu13/autohost-cli.git
+git clone https://github.com/arturo-enriquez-v/autohost-cli.git
 cd autohost-cli
 go build -o autohost main.go
 ```
